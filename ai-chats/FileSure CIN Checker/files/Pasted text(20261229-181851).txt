@@ -1,0 +1,497 @@
+
+import { useMemo, useState } from "react";
+import {
+  Search,
+  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
+  ChevronUp,
+  ChevronRight,
+} from "lucide-react";
+import type { BulkResult } from "../lib/validation";
+
+type Props = {
+  results: BulkResult[];
+};
+
+type Filter = "all" | "valid" | "invalid";
+
+const PAGE_SIZE = 20;
+
+// Highlight fields that failed validation.
+function HighlightedIdentifier({ result }: { result: BulkResult }) {
+  const value = result.normalized;
+  const errors = result.errors.join(" ").toLowerCase();
+
+  let ranges: [number, number][] = [];
+
+  if (result.kind === "CIN" && value.length === 21) {
+    if (errors.includes("position 1")) ranges.push([0, 1]);
+    if (errors.includes("positions 2-6")) ranges.push([1, 6]);
+
+    if (
+      errors.includes("positions 7-8") ||
+      errors.includes("state code")
+    ) {
+      ranges.push([6, 8]);
+    }
+
+    if (
+      errors.includes("positions 9-12") ||
+      errors.includes("incorporation year")
+    ) {
+      ranges.push([8, 12]);
+    }
+
+    if (
+      errors.includes("positions 13-15") ||
+      errors.includes("company type")
+    ) {
+      ranges.push([12, 15]);
+    }
+
+    if (errors.includes("positions 16-21")) {
+      ranges.push([15, 21]);
+    }
+  }
+
+  if (result.kind === "LLPIN") {
+    const separator = value.indexOf("-");
+
+    if (
+      separator !== -1 &&
+      value.indexOf("-", separator + 1) === -1
+    ) {
+      if (errors.includes("begin")) {
+        ranges.push([0, separator]);
+      }
+
+      if (errors.includes("end")) {
+        ranges.push([separator + 1, value.length]);
+      }
+    } else if (!value.includes("-")) {
+      if (value.length === 7) {
+        if (errors.includes("begin")) ranges.push([0, 3]);
+        if (errors.includes("end")) ranges.push([3, 7]);
+      } else if (value.length === 8) {
+        ranges.push([3, 4]);
+
+        if (errors.includes("begin")) ranges.push([0, 3]);
+        if (errors.includes("end")) ranges.push([4, 8]);
+      }
+    }
+  }
+
+  return (
+    <p className="break-all font-mono text-sm font-semibold leading-7">
+      {value.split("").map((character, index) => {
+        const invalid = ranges.some(
+          ([start, end]) => index >= start && index < end
+        );
+
+        return (
+          <span
+            key={index}
+            className={
+              invalid
+                ? "rounded-sm bg-red-100 text-red-700 underline"
+                : ""
+            }
+          >
+            {character}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
+// Details for a selected identifier
+function IdentifierDetails({ result }: { result: BulkResult }) {
+  return (
+    <div className="space-y-4">
+
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-semibold">
+          Identifier details
+        </h3>
+
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+            result.isValid
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-red-100 text-red-700"
+          }`}
+        >
+          {result.isValid ? "Valid format" : "Invalid"}
+        </span>
+      </div>
+
+      <div className="rounded-lg bg-slate-50 p-3">
+        <HighlightedIdentifier result={result} />
+
+        <p className="mt-1 text-xs text-slate-500">
+          Line {result.lineNumber} · {result.kind}
+        </p>
+
+        {result.original !== result.normalized && (
+          <p className="mt-2 break-all text-xs text-slate-500">
+            Original: {result.original}
+          </p>
+        )}
+      </div>
+
+      {result.isValid ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {Object.entries(result.details ?? {}).map(
+            ([label, value]) => (
+              <div key={label}>
+                <p className="text-xs text-slate-500">
+                  {label}
+                </p>
+                <p className="mt-1 break-words text-sm font-medium">
+                  {value}
+                </p>
+              </div>
+            )
+          )}
+        </div>
+      ) : (
+        <div className="space-y-3">
+          <p className="text-sm font-semibold text-red-700">
+            {result.errors.length} errors detected
+          </p>
+
+          {result.errors.map((error, index) => (
+            <div
+              key={index}
+              className="flex items-start gap-2 rounded-lg bg-red-50 p-3"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+
+              <p className="text-sm text-red-700">
+                {error}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+export default function ResultsDashboard({ results }: Props) {
+  const [filter, setFilter] = useState<Filter>("all");
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("original");
+  const [page, setPage] = useState(1);
+  const [selectedLine, setSelectedLine] =
+    useState<number | null>(null);
+
+  const total = results.length;
+  const valid = results.filter((r) => r.isValid).length;
+  const invalid = total - valid;
+
+  // Search and filter the complete dataset.
+  const filteredResults = useMemo(() => {
+    const query = search.trim().toUpperCase();
+
+    const items = results.filter((result) => {
+      const matchesFilter =
+        filter === "all" ||
+        (filter === "valid" && result.isValid) ||
+        (filter === "invalid" && !result.isValid);
+
+      const matchesSearch =
+        result.original.toUpperCase().includes(query) ||
+        result.normalized.includes(query) ||
+        result.kind.includes(query);
+
+      return matchesFilter && matchesSearch;
+    });
+
+    if (sort === "identifier") {
+      items.sort((a, b) =>
+        a.normalized.localeCompare(b.normalized)
+      );
+    } else if (sort === "invalid-first") {
+      items.sort(
+        (a, b) => Number(a.isValid) - Number(b.isValid)
+      );
+    } else if (sort === "valid-first") {
+      items.sort(
+        (a, b) => Number(b.isValid) - Number(a.isValid)
+      );
+    } else if (sort === "type") {
+      items.sort((a, b) => a.kind.localeCompare(b.kind));
+    }
+
+    return items;
+  }, [results, filter, search, sort]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredResults.length / PAGE_SIZE)
+  );
+
+  const currentPage = Math.min(page, totalPages);
+
+  const visibleResults = filteredResults.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+
+  const selectedResult =
+    visibleResults.find(
+      (result) => result.lineNumber === selectedLine
+    ) ?? visibleResults[0];
+
+  function resetNavigation() {
+    setPage(1);
+    setSelectedLine(null);
+  }
+
+  function changeFilter(value: Filter) {
+    setFilter(value);
+    resetNavigation();
+  }
+
+  const summary: {
+    label: string;
+    value: number;
+    filter: Filter;
+    color: string;
+  }[] = [
+    {
+      label: "Checked",
+      value: total,
+      filter: "all",
+      color: "text-slate-900",
+    },
+    {
+      label: "Valid",
+      value: valid,
+      filter: "valid",
+      color: "text-emerald-700",
+    },
+    {
+      label: "Invalid",
+      value: invalid,
+      filter: "invalid",
+      color: "text-red-700",
+    },
+  ];
+
+  return (
+    <section className="space-y-5">
+
+      {/* Interactive summary */}
+      <div className="grid grid-cols-3 gap-3">
+        {summary.map((item) => (
+          <button
+            key={item.filter}
+            aria-pressed={filter === item.filter}
+            onClick={() => changeFilter(item.filter)}
+            className={`rounded-xl border bg-white p-3 text-left shadow-sm transition sm:p-5 ${
+              filter === item.filter
+                ? "border-indigo-500 ring-2 ring-indigo-100"
+                : "border-slate-200 hover:border-indigo-300"
+            }`}
+          >
+            <p className="text-xs text-slate-500 sm:text-sm">
+              {item.label}
+            </p>
+
+            <p className={`mt-1 text-2xl font-bold sm:text-3xl ${item.color}`}>
+              {item.value}
+            </p>
+          </button>
+        ))}
+      </div>
+
+      {/* Search, filter and sorting controls */}
+      <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="flex flex-col gap-3 sm:flex-row">
+
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+
+            <input
+              aria-label="Search identifiers"
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                resetNavigation();
+              }}
+              placeholder="Search identifiers..."
+              className="w-full rounded-lg border border-slate-300 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-indigo-600"
+            />
+          </div>
+
+          <select
+            aria-label="Filter results"
+            value={filter}
+            onChange={(event) =>
+              changeFilter(event.target.value as Filter)
+            }
+            className="rounded-lg border border-slate-300 bg-white p-2.5 text-sm"
+          >
+            <option value="all">All results</option>
+            <option value="valid">Valid only</option>
+            <option value="invalid">Invalid only</option>
+          </select>
+
+          <select
+            aria-label="Sort results"
+            value={sort}
+            onChange={(event) => {
+              setSort(event.target.value);
+              resetNavigation();
+            }}
+            className="rounded-lg border border-slate-300 bg-white p-2.5 text-sm"
+          >
+            <option value="original">Original order</option>
+            <option value="identifier">Identifier A–Z</option>
+            <option value="invalid-first">Invalid first</option>
+            <option value="valid-first">Valid first</option>
+            <option value="type">Identifier type</option>
+          </select>
+
+        </div>
+      </div>
+
+      {/* Desktop: side by side. Mobile: expandable rows. */}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+
+        {/* Identifier list */}
+        <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
+
+          <div className="flex items-center justify-between border-b border-slate-200 p-4">
+            <h2 className="font-semibold">Identifiers</h2>
+
+            <span className="text-xs text-slate-500">
+              {filteredResults.length} results
+            </span>
+          </div>
+
+          {visibleResults.length === 0 && (
+            <p className="p-8 text-center text-sm text-slate-500">
+              No matching identifiers.
+            </p>
+          )}
+
+          {visibleResults.map((result) => {
+            const expanded =
+              selectedLine === result.lineNumber;
+
+            const active =
+              selectedResult?.lineNumber === result.lineNumber;
+
+            return (
+              <div
+                key={result.lineNumber}
+                className="border-b border-slate-100 last:border-b-0"
+              >
+                <button
+                  onClick={() =>
+                    setSelectedLine(
+                      expanded ? null : result.lineNumber
+                    )
+                  }
+                  className={`flex w-full items-center gap-3 p-4 text-left hover:bg-slate-50 ${
+                    active ? "lg:bg-indigo-50" : ""
+                  } ${expanded ? "bg-indigo-50" : ""}`}
+                >
+                  {result.isValid ? (
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                  ) : (
+                    <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <p className="break-all font-mono text-sm font-medium">
+                      {result.normalized}
+                    </p>
+
+                    <p className="mt-1 text-xs text-slate-500">
+                      Line {result.lineNumber} · {result.kind} ·{" "}
+                      {result.isValid ? "Valid format" : "Invalid"}
+                    </p>
+                  </div>
+
+                  <ChevronRight className="hidden h-4 w-4 text-slate-400 lg:block" />
+
+                  {expanded ? (
+                    <ChevronUp className="h-4 w-4 shrink-0 lg:hidden" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 shrink-0 lg:hidden" />
+                  )}
+                </button>
+
+                {/* Mobile details */}
+                {expanded && (
+                  <div className="border-t border-slate-100 p-4 lg:hidden">
+                    <IdentifierDetails result={result} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {/* Pagination */}
+          {filteredResults.length > 0 && (
+            <div className="flex items-center justify-between gap-2 border-t border-slate-200 p-4">
+
+              <button
+                onClick={() => {
+                  setPage(currentPage - 1);
+                  setSelectedLine(null);
+                }}
+                disabled={currentPage === 1}
+                className="rounded-lg border border-slate-300 px-3 py-2 text-xs disabled:opacity-40"
+              >
+                Previous
+              </button>
+
+              <span className="text-xs text-slate-500">
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                onClick={() => {
+                  setPage(currentPage + 1);
+                  setSelectedLine(null);
+                }}
+                disabled={currentPage === totalPages}
+                className="rounded-lg border border-slate-300 px-3 py-2 text-xs disabled:opacity-40"
+              >
+                Next
+              </button>
+
+            </div>
+          )}
+
+        </div>
+
+        {/* Desktop details panel */}
+        <aside className="hidden min-w-0 rounded-xl border border-slate-200 bg-white p-5 lg:block">
+          {selectedResult ? (
+            <IdentifierDetails result={selectedResult} />
+          ) : (
+            <p className="text-sm text-slate-500">
+              No identifier selected.
+            </p>
+          )}
+        </aside>
+
+      </div>
+
+      <p className="text-xs text-slate-500">
+        Format validation only. Registration is not verified
+        against MCA records.
+      </p>
+
+    </section>
+  );
+}

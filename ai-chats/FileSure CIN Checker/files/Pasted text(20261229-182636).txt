@@ -1,0 +1,1599 @@
+
+CIN & LLPIN Checker
+Validate Indian company and LLP identifiers quickly and accurately.
+
+Enter identifiers
+Paste
+Upload File
+Imported from: filesure_100_identifiers.xlsx
+Enter one CIN or LLPIN per line.
+U12345TN2020PTC000001
+ABC-0002
+L17110MH1973PLC000003
+DEF0004
+U12345ZZ2020PTC000005
+U12345TN2020PTC000006
+ABC-0007
+L17110MH1973PLC000008
+DEF0009
+U12345ZZ2020PTC000010
+U12345TN2020PTC000011
+ABC-0012
+L17110MH1973PLC000013
+DEF0014
+U12345ZZ2020PTC000015
+U12345TN2020PTC000016
+ABC-0017
+L17110MH1973PLC000018
+DEF0019
+U12345ZZ2020PTC000020
+U12345TN2020PTC000021
+ABC-0022
+L17110MH1973PLC000023
+DEF0024
+U12345ZZ2020PTC000025
+U12345TN2020PTC000026
+ABC-0027
+L17110MH1973PLC000028
+DEF0029
+U12345ZZ2020PTC000030
+U12345TN2020PTC000031
+ABC-0032
+L17110MH1973PLC000033
+DEF0034
+U12345ZZ2020PTC000035
+U12345TN2020PTC000036
+ABC-0037
+L17110MH1973PLC000038
+DEF0039
+U12345ZZ2020PTC000040
+U12345TN2020PTC000041
+ABC-0042
+L17110MH1973PLC000043
+DEF0044
+U12345ZZ2020PTC000045
+U12345TN2020PTC000046
+ABC-0047
+L17110MH1973PLC000048
+DEF0049
+U12345ZZ2020PTC000050
+U12345TN2020PTC000051
+ABC-0052
+L17110MH1973PLC000053
+DEF0054
+U12345ZZ2020PTC000055
+U12345TN2020PTC000056
+ABC-0057
+L17110MH1973PLC000058
+DEF0059
+U12345ZZ2020PTC000060
+U12345TN2020PTC000061
+ABC-0062
+L17110MH1973PLC000063
+DEF0064
+U12345ZZ2020PTC000065
+U12345TN2020PTC000066
+ABC-0067
+L17110MH1973PLC000068
+DEF0069
+U12345ZZ2020PTC000070
+U12345TN2020PTC000071
+ABC-0072
+L17110MH1973PLC000073
+DEF0074
+U12345ZZ2020PTC000075
+U12345TN2020PTC000076
+ABC-0077
+L17110MH1973PLC000078
+DEF0079
+U12345ZZ2020PTC000080
+U12345TN2020PTC000081
+ABC-0082
+L17110MH1973PLC000083
+DEF0084
+U12345ZZ2020PTC000085
+U12345TN2020PTC000086
+ABC-0087
+L17110MH1973PLC000088
+DEF0089
+U12345ZZ2020PTC000090
+U12345TN2020PTC000091
+ABC-0092
+L17110MH1973PLC000093
+DEF0094
+U12345ZZ2020PTC000095
+U12345TN2020PTC000096
+ABC-0097
+L17110MH1973PLC000098
+DEF0099
+U12345ZZ2020PTC000100
+100 identifiers entered
+
+Check Identifiers
+Try Sample
+Clear All
+100 identifiers checked.
+
+Validation results
+[
+  {
+    "original": "U12345TN2020PTC000001",
+    "normalized": "U12345TN2020PTC000001",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000001"
+    },
+    "lineNumber": 1
+  },
+  {
+    "original": "ABC-0002",
+    "normalized": "ABC-0002",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 2
+  },
+  {
+    "original": "L17110MH1973PLC000003",
+    "normalized": "L17110MH1973PLC000003",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000003"
+    },
+    "lineNumber": 3
+  },
+  {
+    "original": "DEF0004",
+    "normalized": "DEF-0004",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 4
+  },
+  {
+    "original": "U12345ZZ2020PTC000005",
+    "normalized": "U12345ZZ2020PTC000005",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 5
+  },
+  {
+    "original": "U12345TN2020PTC000006",
+    "normalized": "U12345TN2020PTC000006",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000006"
+    },
+    "lineNumber": 6
+  },
+  {
+    "original": "ABC-0007",
+    "normalized": "ABC-0007",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 7
+  },
+  {
+    "original": "L17110MH1973PLC000008",
+    "normalized": "L17110MH1973PLC000008",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000008"
+    },
+    "lineNumber": 8
+  },
+  {
+    "original": "DEF0009",
+    "normalized": "DEF-0009",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 9
+  },
+  {
+    "original": "U12345ZZ2020PTC000010",
+    "normalized": "U12345ZZ2020PTC000010",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 10
+  },
+  {
+    "original": "U12345TN2020PTC000011",
+    "normalized": "U12345TN2020PTC000011",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000011"
+    },
+    "lineNumber": 11
+  },
+  {
+    "original": "ABC-0012",
+    "normalized": "ABC-0012",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 12
+  },
+  {
+    "original": "L17110MH1973PLC000013",
+    "normalized": "L17110MH1973PLC000013",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000013"
+    },
+    "lineNumber": 13
+  },
+  {
+    "original": "DEF0014",
+    "normalized": "DEF-0014",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 14
+  },
+  {
+    "original": "U12345ZZ2020PTC000015",
+    "normalized": "U12345ZZ2020PTC000015",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 15
+  },
+  {
+    "original": "U12345TN2020PTC000016",
+    "normalized": "U12345TN2020PTC000016",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000016"
+    },
+    "lineNumber": 16
+  },
+  {
+    "original": "ABC-0017",
+    "normalized": "ABC-0017",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 17
+  },
+  {
+    "original": "L17110MH1973PLC000018",
+    "normalized": "L17110MH1973PLC000018",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000018"
+    },
+    "lineNumber": 18
+  },
+  {
+    "original": "DEF0019",
+    "normalized": "DEF-0019",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 19
+  },
+  {
+    "original": "U12345ZZ2020PTC000020",
+    "normalized": "U12345ZZ2020PTC000020",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 20
+  },
+  {
+    "original": "U12345TN2020PTC000021",
+    "normalized": "U12345TN2020PTC000021",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000021"
+    },
+    "lineNumber": 21
+  },
+  {
+    "original": "ABC-0022",
+    "normalized": "ABC-0022",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 22
+  },
+  {
+    "original": "L17110MH1973PLC000023",
+    "normalized": "L17110MH1973PLC000023",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000023"
+    },
+    "lineNumber": 23
+  },
+  {
+    "original": "DEF0024",
+    "normalized": "DEF-0024",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 24
+  },
+  {
+    "original": "U12345ZZ2020PTC000025",
+    "normalized": "U12345ZZ2020PTC000025",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 25
+  },
+  {
+    "original": "U12345TN2020PTC000026",
+    "normalized": "U12345TN2020PTC000026",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000026"
+    },
+    "lineNumber": 26
+  },
+  {
+    "original": "ABC-0027",
+    "normalized": "ABC-0027",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 27
+  },
+  {
+    "original": "L17110MH1973PLC000028",
+    "normalized": "L17110MH1973PLC000028",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000028"
+    },
+    "lineNumber": 28
+  },
+  {
+    "original": "DEF0029",
+    "normalized": "DEF-0029",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 29
+  },
+  {
+    "original": "U12345ZZ2020PTC000030",
+    "normalized": "U12345ZZ2020PTC000030",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 30
+  },
+  {
+    "original": "U12345TN2020PTC000031",
+    "normalized": "U12345TN2020PTC000031",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000031"
+    },
+    "lineNumber": 31
+  },
+  {
+    "original": "ABC-0032",
+    "normalized": "ABC-0032",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 32
+  },
+  {
+    "original": "L17110MH1973PLC000033",
+    "normalized": "L17110MH1973PLC000033",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000033"
+    },
+    "lineNumber": 33
+  },
+  {
+    "original": "DEF0034",
+    "normalized": "DEF-0034",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 34
+  },
+  {
+    "original": "U12345ZZ2020PTC000035",
+    "normalized": "U12345ZZ2020PTC000035",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 35
+  },
+  {
+    "original": "U12345TN2020PTC000036",
+    "normalized": "U12345TN2020PTC000036",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000036"
+    },
+    "lineNumber": 36
+  },
+  {
+    "original": "ABC-0037",
+    "normalized": "ABC-0037",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 37
+  },
+  {
+    "original": "L17110MH1973PLC000038",
+    "normalized": "L17110MH1973PLC000038",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000038"
+    },
+    "lineNumber": 38
+  },
+  {
+    "original": "DEF0039",
+    "normalized": "DEF-0039",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 39
+  },
+  {
+    "original": "U12345ZZ2020PTC000040",
+    "normalized": "U12345ZZ2020PTC000040",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 40
+  },
+  {
+    "original": "U12345TN2020PTC000041",
+    "normalized": "U12345TN2020PTC000041",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000041"
+    },
+    "lineNumber": 41
+  },
+  {
+    "original": "ABC-0042",
+    "normalized": "ABC-0042",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 42
+  },
+  {
+    "original": "L17110MH1973PLC000043",
+    "normalized": "L17110MH1973PLC000043",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000043"
+    },
+    "lineNumber": 43
+  },
+  {
+    "original": "DEF0044",
+    "normalized": "DEF-0044",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 44
+  },
+  {
+    "original": "U12345ZZ2020PTC000045",
+    "normalized": "U12345ZZ2020PTC000045",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 45
+  },
+  {
+    "original": "U12345TN2020PTC000046",
+    "normalized": "U12345TN2020PTC000046",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000046"
+    },
+    "lineNumber": 46
+  },
+  {
+    "original": "ABC-0047",
+    "normalized": "ABC-0047",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 47
+  },
+  {
+    "original": "L17110MH1973PLC000048",
+    "normalized": "L17110MH1973PLC000048",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000048"
+    },
+    "lineNumber": 48
+  },
+  {
+    "original": "DEF0049",
+    "normalized": "DEF-0049",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 49
+  },
+  {
+    "original": "U12345ZZ2020PTC000050",
+    "normalized": "U12345ZZ2020PTC000050",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 50
+  },
+  {
+    "original": "U12345TN2020PTC000051",
+    "normalized": "U12345TN2020PTC000051",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000051"
+    },
+    "lineNumber": 51
+  },
+  {
+    "original": "ABC-0052",
+    "normalized": "ABC-0052",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 52
+  },
+  {
+    "original": "L17110MH1973PLC000053",
+    "normalized": "L17110MH1973PLC000053",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000053"
+    },
+    "lineNumber": 53
+  },
+  {
+    "original": "DEF0054",
+    "normalized": "DEF-0054",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 54
+  },
+  {
+    "original": "U12345ZZ2020PTC000055",
+    "normalized": "U12345ZZ2020PTC000055",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 55
+  },
+  {
+    "original": "U12345TN2020PTC000056",
+    "normalized": "U12345TN2020PTC000056",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000056"
+    },
+    "lineNumber": 56
+  },
+  {
+    "original": "ABC-0057",
+    "normalized": "ABC-0057",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 57
+  },
+  {
+    "original": "L17110MH1973PLC000058",
+    "normalized": "L17110MH1973PLC000058",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000058"
+    },
+    "lineNumber": 58
+  },
+  {
+    "original": "DEF0059",
+    "normalized": "DEF-0059",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 59
+  },
+  {
+    "original": "U12345ZZ2020PTC000060",
+    "normalized": "U12345ZZ2020PTC000060",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 60
+  },
+  {
+    "original": "U12345TN2020PTC000061",
+    "normalized": "U12345TN2020PTC000061",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000061"
+    },
+    "lineNumber": 61
+  },
+  {
+    "original": "ABC-0062",
+    "normalized": "ABC-0062",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 62
+  },
+  {
+    "original": "L17110MH1973PLC000063",
+    "normalized": "L17110MH1973PLC000063",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000063"
+    },
+    "lineNumber": 63
+  },
+  {
+    "original": "DEF0064",
+    "normalized": "DEF-0064",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 64
+  },
+  {
+    "original": "U12345ZZ2020PTC000065",
+    "normalized": "U12345ZZ2020PTC000065",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 65
+  },
+  {
+    "original": "U12345TN2020PTC000066",
+    "normalized": "U12345TN2020PTC000066",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000066"
+    },
+    "lineNumber": 66
+  },
+  {
+    "original": "ABC-0067",
+    "normalized": "ABC-0067",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 67
+  },
+  {
+    "original": "L17110MH1973PLC000068",
+    "normalized": "L17110MH1973PLC000068",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000068"
+    },
+    "lineNumber": 68
+  },
+  {
+    "original": "DEF0069",
+    "normalized": "DEF-0069",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 69
+  },
+  {
+    "original": "U12345ZZ2020PTC000070",
+    "normalized": "U12345ZZ2020PTC000070",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 70
+  },
+  {
+    "original": "U12345TN2020PTC000071",
+    "normalized": "U12345TN2020PTC000071",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000071"
+    },
+    "lineNumber": 71
+  },
+  {
+    "original": "ABC-0072",
+    "normalized": "ABC-0072",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 72
+  },
+  {
+    "original": "L17110MH1973PLC000073",
+    "normalized": "L17110MH1973PLC000073",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000073"
+    },
+    "lineNumber": 73
+  },
+  {
+    "original": "DEF0074",
+    "normalized": "DEF-0074",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 74
+  },
+  {
+    "original": "U12345ZZ2020PTC000075",
+    "normalized": "U12345ZZ2020PTC000075",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 75
+  },
+  {
+    "original": "U12345TN2020PTC000076",
+    "normalized": "U12345TN2020PTC000076",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000076"
+    },
+    "lineNumber": 76
+  },
+  {
+    "original": "ABC-0077",
+    "normalized": "ABC-0077",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 77
+  },
+  {
+    "original": "L17110MH1973PLC000078",
+    "normalized": "L17110MH1973PLC000078",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000078"
+    },
+    "lineNumber": 78
+  },
+  {
+    "original": "DEF0079",
+    "normalized": "DEF-0079",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 79
+  },
+  {
+    "original": "U12345ZZ2020PTC000080",
+    "normalized": "U12345ZZ2020PTC000080",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 80
+  },
+  {
+    "original": "U12345TN2020PTC000081",
+    "normalized": "U12345TN2020PTC000081",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000081"
+    },
+    "lineNumber": 81
+  },
+  {
+    "original": "ABC-0082",
+    "normalized": "ABC-0082",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 82
+  },
+  {
+    "original": "L17110MH1973PLC000083",
+    "normalized": "L17110MH1973PLC000083",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000083"
+    },
+    "lineNumber": 83
+  },
+  {
+    "original": "DEF0084",
+    "normalized": "DEF-0084",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 84
+  },
+  {
+    "original": "U12345ZZ2020PTC000085",
+    "normalized": "U12345ZZ2020PTC000085",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 85
+  },
+  {
+    "original": "U12345TN2020PTC000086",
+    "normalized": "U12345TN2020PTC000086",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000086"
+    },
+    "lineNumber": 86
+  },
+  {
+    "original": "ABC-0087",
+    "normalized": "ABC-0087",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 87
+  },
+  {
+    "original": "L17110MH1973PLC000088",
+    "normalized": "L17110MH1973PLC000088",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000088"
+    },
+    "lineNumber": 88
+  },
+  {
+    "original": "DEF0089",
+    "normalized": "DEF-0089",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 89
+  },
+  {
+    "original": "U12345ZZ2020PTC000090",
+    "normalized": "U12345ZZ2020PTC000090",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 90
+  },
+  {
+    "original": "U12345TN2020PTC000091",
+    "normalized": "U12345TN2020PTC000091",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000091"
+    },
+    "lineNumber": 91
+  },
+  {
+    "original": "ABC-0092",
+    "normalized": "ABC-0092",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 92
+  },
+  {
+    "original": "L17110MH1973PLC000093",
+    "normalized": "L17110MH1973PLC000093",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000093"
+    },
+    "lineNumber": 93
+  },
+  {
+    "original": "DEF0094",
+    "normalized": "DEF-0094",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 94
+  },
+  {
+    "original": "U12345ZZ2020PTC000095",
+    "normalized": "U12345ZZ2020PTC000095",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 95
+  },
+  {
+    "original": "U12345TN2020PTC000096",
+    "normalized": "U12345TN2020PTC000096",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Unlisted",
+      "State": "Tamil Nadu",
+      "Incorporation year": "2020",
+      "Company type": "Private Limited Company",
+      "Industry code": "12345",
+      "Registration number": "000096"
+    },
+    "lineNumber": 96
+  },
+  {
+    "original": "ABC-0097",
+    "normalized": "ABC-0097",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 97
+  },
+  {
+    "original": "L17110MH1973PLC000098",
+    "normalized": "L17110MH1973PLC000098",
+    "kind": "CIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Company",
+      "Listing status": "Listed",
+      "State": "Maharashtra",
+      "Incorporation year": "1973",
+      "Company type": "Public Limited Company",
+      "Industry code": "17110",
+      "Registration number": "000098"
+    },
+    "lineNumber": 98
+  },
+  {
+    "original": "DEF0099",
+    "normalized": "DEF-0099",
+    "kind": "LLPIN",
+    "isValid": true,
+    "errors": [],
+    "details": {
+      "Entity": "Limited Liability Partnership",
+      "Listing status": "Not encoded",
+      "State": "Not encoded",
+      "Incorporation year": "Not encoded",
+      "Company type": "Not applicable"
+    },
+    "lineNumber": 99
+  },
+  {
+    "original": "U12345ZZ2020PTC000100",
+    "normalized": "U12345ZZ2020PTC000100",
+    "kind": "CIN",
+    "isValid": false,
+    "errors": [
+      "State code ZZ is not recognized."
+    ],
+    "lineNumber": 100
+  }
+]
