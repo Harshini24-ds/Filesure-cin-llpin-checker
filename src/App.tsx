@@ -17,7 +17,7 @@ export default function App() {
           <div className="min-w-0">
             <p className="mb-1 text-xs font-semibold text-indigo-700">FileSure</p>
             <h1 className="text-2xl font-bold tracking-tight text-indigo-900 sm:text-4xl">
-              CIN &amp; LLPIN Checker
+              CIN &amp; LLPIN Validator
             </h1>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
               Validate Indian company and LLP identifier formats.

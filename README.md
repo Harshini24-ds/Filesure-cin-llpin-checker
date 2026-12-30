@@ -1,5 +1,5 @@
 
-# FileSure CIN & LLPIN Checker
+# FileSure CIN & LLPIN Validator
 
 A responsive web application for validating and decoding Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs).
 
